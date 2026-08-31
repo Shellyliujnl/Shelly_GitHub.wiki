@@ -13,6 +13,7 @@ Campaign split and scenario execution
 Offer restriction and lettershop file preparation
 Merkle suppression and reconciliation
 Final approval and matchback updates
+
 == Inputs
 Typical inputs used in the process include:
 
@@ -26,6 +27,7 @@ Offer restriction files
 Lettershop instructions
 Merkle return reports
 Matchback summary and calendar files
+
 == Step-by-Step Process
 
 === 1. Refresh and validate source data
