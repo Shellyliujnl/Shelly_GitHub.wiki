@@ -6,7 +6,11 @@ Amica Internal: https://app.snowflake.com/vc07966/marketing_merkle/#/homepage
 
 Merkle: https://app.snowflake.com/merkle/amica/#/homepage
 
-PowerBI Landing Page: https://app.powerbi.com/groups/4d2663ea-d350-48eb-8c98-d905015b9f47/reports/75de5ced-2ed9-4b00-b1a9-98a86eee7e35/1edd70e3dec63495601d?experience=power-bi
+== PowerBI 
+
+Landing Page: https://app.powerbi.com/groups/4d2663ea-d350-48eb-8c98-d905015b9f47/reports/75de5ced-2ed9-4b00-b1a9-98a86eee7e35/1edd70e3dec63495601d?experience=power-bi
+
+Performance Report: https://app.powerbi.com/groups/4d2663ea-d350-48eb-8c98-d905015b9f47/reports/057e33e0-89f7-401f-9264-304872d97a0f/83995716b870a745a55a?experience=power-bi
 
 
 
