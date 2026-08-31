@@ -1,0 +1,37 @@
+= DM Process Outline
+
+== 1. Prepare Inputs
+Start with the refreshed or frozen Merkle/static tables, LN source data, and any campaign-specific files needed for scoring and selection.
+
+== 2. Run Core QC Checks
+Review RRI and CRI, then compare them with prior campaign waterfall results. Look for major changes that could affect model performance or selection quality.
+
+== 3. Review Model and Variable Stability
+Check PSI for scoring variables, static-table variables, and any flagged fields such as deceased, ACS, blank birthday, or recency-related features. Focus on the largest shifts.
+
+== 4. Run Scoring and Campaign Split Scripts
+Execute the scoring process and the campaign split scripts, usually in parallel where possible. This may include response, conversion, quality, and noncredit scoring depending on the campaign.
+
+== 5. Apply Scenario Logic and Eligibility Rules
+Use the selected scenario file, suppression rules, and marketing restrictions to determine who is eligible to mail. Depending on the campaign, this may also include state-level changes, remail logic, or special test populations.
+
+== 6. Build Campaign Outputs
+Generate the campaign waterfall, offer restriction file, lettershop file, and any supporting folders or lookup tables. Confirm that priority, campaign, volume, and CVC code mapping are correct.
+
+== 7. Check Final Mail Selection
+Verify cadence, overlap, volumes, and campaign-specific constraints. Make sure the mail file matches the expected audience and that any random/control groups or test groups were applied correctly.
+
+== 8. Send Files to Merkle and Lettershop
+Share the final selection with Merkle and the lettershop. Merkle performs additional suppression, such as removing active clients or undeliverable records.
+
+== 9. Reconcile Merkle Returns
+Review the reports Merkle sends back, especially the highlighted files. Compare their dropped counts with your own drops and the final waterfall totals to confirm everything aligns.
+
+== 10. Approve the Final Counts
+Once the lettershop totals, waterfall counts, and Merkle suppression totals are consistent enough, approve the numbers so the larger production process can continue.
+
+== 11. Update Matchback and Summary Files
+Refresh the matchback summary, update the dm_calendar tab, copy in the latest cell-code summary, and refresh the pivots or tabs needed for reporting.
+
+== 12. Maintain Monthly Logs and Follow-ups
+Record key changes, campaign notes, and any open issues for the next cycle, including model changes, state changes, new tests, or outstanding QC questions.
