@@ -14,7 +14,7 @@ Performance Report: https://app.powerbi.com/groups/4d2663ea-d350-48eb-8c98-d9050
 
 == Adobe
 
-Training Materials: file:///C:/Users/A041213/AppData/Local/Microsoft/Windows/INetCache/Content.Outlook/NF9RMKAB/Amica%20Adobe%20Implementation%20Followup_012326.pdf
+Training Materials: https://auth.services.adobe.com/en_US/index.html?callback=https%3A%2F%2Fims-na1.adobelogin.com%2Fims%2Fadobeid%2Frockwell-certification%2FAdobeID%2Ftoken%3Fredirect_uri%3Dhttps%253A%252F%252Fcertification.adobe.com%26code_challenge_method%3Dplain%26use_ms_for_expiry%3Dtrue&client_id=rockwell-certification&scope=openid%2CAdobeID%2Cprofile%2Cemail%2Cadditional_info.secondary_email%2Caddress%2Cpps.read&relay=51cf8389-49d9-489d-a037-48c72536e8e8&locale=en_US&flow_type=token&idp_flow_type=login&s_p=google%2Cfacebook%2Capple%2Cmicrosoft%2Cline%2Ckakao&response_type=token&code_challenge_method=plain&redirect_uri=https%3A%2F%2Fcertification.adobe.com&use_ms_for_expiry=true#/
 
 
 
