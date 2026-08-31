@@ -1,4 +1,3 @@
-Welcome to the Shelly_GitHub wiki!
 Direct Mail Campaign Process Runbook
 Overview
 This page documents the end-to-end Direct Mail (DM) campaign process so the team can review, rerun, and QA the monthly workflow consistently.
@@ -73,93 +72,67 @@ Mutual / Auto-Home Campaigns
 Auto_XS
 Condition:
 
-
-((AM_POLICY_LOB_HOME_STATUS = 1) | (AM_POLICY_LOB_LIFE_STATUS = 1))& (AM_POLICY_LOB_AUTO_STATUS != 1)& (AM_POLICY_LOB_AUTO_STATUS_RES != 1)
 Notes: Raise identified Individual to Residence level.
 
 Home_XS
 Condition:
 
-
-((AM_POLICY_LOB_AUTO_STATUS = 1) | (AM_POLICY_LOB_LIFE_STATUS = 1))& (AM_POLICY_LOB_HOME_STATUS != 1)& (AM_POLICY_LOB_HOME_STATUS_RES != 1)
 Notes: Raise identified Individual to Residence level.
 
 Auto_WB
 Condition:
 
-
-((POLICY_AUTO_CANCEL_DT is not null & AM_POLICY_LOB_AUTO_STATUS = 0) | (POLICY_AUTO_CANCEL_DT is not null & POLICY_HOME_CANCEL_DT is not null & AM_POLICY_LOB_AUTO_STATUS = 0))& (AM_POLICY_LOB_AUTO_STATUS_RES != 1)
 Notes: Raise identified Individual to Residence level.
 
 Home_WB
 Condition:
 
-
-(POLICY_HOME_CANCEL_DT is not null & POLICY_AUTO_CANCEL_DT is null)& (AM_POLICY_LOB_HOME_STATUS = 0)& (AM_POLICY_LOB_HOME_STATUS_RES != 1)
 Notes: Raise identified Individual to Residence level.
 
 Auto_RN
 Condition:
 
-
-((LEAD_LOB_AUTO_FLAG = "Y") & (AM_POLICY_LOB_AUTO_STATUS != 1))| ((LEAD_LOB_AUTO_FLAG = "Y") & (LEAD_LOB_HOME_FLAG = "Y") & (AM_POLICY_LOB_AUTO_STATUS != 1))& (AM_POLICY_LOB_AUTO_STATUS_RES != 1)
 Notes: Raise identified Individual to Residence level.
 
 Home_RN
 Condition:
 
-
-((LEAD_LOB_HOME_FLAG = "Y") & (LEAD_LOB_AUTO_FLAG = "N")& (AM_POLICY_LOB_HOME_STATUS != 1) & (AM_POLICY_LOB_HOME_STATUS_RES != 1))
 Notes: Raise identified Individual to Residence level.
 
 BM
 Condition:
 
-
-((LN_SOURCE_FLAG == "Y") & (AM_POLICY_LOB_AUTO_STATUS != 1) & (AM_POLICY_LOB_AUTO_STATUS_RES != 1))
 Notes: Raise identified Individual to Residence level.
 
 DS
 Condition:
 
-
-((DS_SOURCE_FLAG == "Y") & (AM_POLICY_LOB_AUTO_STATUS != 1) & (AM_POLICY_LOB_AUTO_STATUS_RES != 1))
 Notes: Raise identified Individual to Residence level.
 
 Life Campaigns
 Life_XS
 Condition:
 
-
-((AM_POLICY_LOB_HOME_STATUS == 1) | (AM_POLICY_LOB_AUTO_STATUS == 1))& (AM_POLICY_LOB_LIFE_STATUS != 1)& (AM_POLICY_LOB_LIFE_STATUS_RES != 1)
 Notes: Raise identified Individual to Residence level.
 
 Life_WB
 Condition:
 
-
-(pd.notna(POLICY_LIFE_TERMINATION_DT))& (AM_POLICY_LOB_LIFE_STATUS == 0)& (AM_POLICY_LOB_LIFE_STATUS_RES != 1)
 Notes: Raise identified Individual to Residence level.
 
 Life_RN
 Condition:
 
-
-(LEAD_LOB_LIFE_FLAG == "Y")& (AM_POLICY_LOB_LIFE_STATUS != 1)& (AM_POLICY_LOB_LIFE_STATUS_RES != 1)
 Notes: Raise identified Individual to Residence level.
 
 Life_BM
 Condition:
 
-
-(LN_SOURCE_FLAG == "Y")& (AM_POLICY_LOB_LIFE_STATUS != 1)& (AM_POLICY_LOB_LIFE_STATUS_RES != 1)
 Notes: Raise identified Individual to Residence level.
 
 Life_DS
 Condition:
 
-
-(DS_SOURCE_FLAG == "Y")& (AM_POLICY_LOB_LIFE_STATUS != 1)& (AM_POLICY_LOB_LIFE_STATUS_RES != 1)
 Notes: Raise identified Individual to Residence level.
 
 Expected Outputs
@@ -169,3 +142,25 @@ Note: Original notes mention a smaller subset of campaign output files in one se
 
 Monthly Run Checklist
  Confirm monthly source snapshot availability
+ Rebuild enhanced policy flags (Individual + Residence)
+ Apply all global suppressions in approved order
+ Validate pre/post counts for each suppression
+ Execute campaign split logic
+ Validate final counts by campaign
+ Verify Individual-to-Residence raise logic
+ Publish Parquet outputs
+ Record run metadata and QA sign-off
+QA Controls (Recommended)
+Track these metrics each month:
+
+Input row counts by source
+Suppression hit counts by rule
+Final eligible population
+Campaign-level counts
+Distinct Individual count vs Residence count
+Month-over-month deltas
+Noted anomalies and decisions
+Open Validation Items Before Restart
+Confirm operator/syntax standardization (=, ==, null handling, precedence with & and |)
+Confirm whether BM/DS are active for both Mutual and Life in current month
+Reconcile documented campaign list vs expected output file list
