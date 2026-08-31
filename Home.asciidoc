@@ -280,8 +280,3 @@ Action: Raise identified Individual to Residence level.
 . Campaign Owner
 . Data Engineering
 
-== Suggested Companion Wiki Pages
-
-. Direct Mail QA Template
-. Technical Logic Appendix
-. Monthly Run Log and Decision Register
